@@ -34,4 +34,4 @@ exec .venv/bin/reflex run \
   --env prod \
   --single-port \
   --frontend-port "${AMM_WEB_PORT:-3000}" \
-  --backend-host "${AMM_WEB_HOST:-127.0.0.1}"
+  --backend-host "127.0.0.1"

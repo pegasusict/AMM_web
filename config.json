@@ -13,7 +13,6 @@
         "file": "amm.log"
     },
     "paths": {
-        "base": "/alpha/music/amm/",
         "import": "import/",
         "process": "process/",
         "export": "export/",

@@ -6,6 +6,8 @@
 
 __AMM__ is a music management system for very large collections.
 
+Web interface base URL: `http://amm.pegasus-ict.nl/` (root path `/`).
+
 It has the following processing capabilities:
 
 * Importing / Parsing
@@ -54,8 +56,10 @@ Use this for server deployment when AMM_web must be reachable on one port (defau
 Optional overrides:
 
 ```bash
-AMM_WEB_HOST=127.0.0.1 AMM_WEB_PORT=3000 ./scripts/run_single_port.sh
+AMM_WEB_PORT=3000 ./scripts/run_single_port.sh
 ```
+
+Note: host binding is fixed to `127.0.0.1` for reverse-proxy deployments.
 
 Why this script: Reflex single-port production mode launches `granian`; the script prepends `.venv/bin` to `PATH` so startup is reliable.
 
@@ -78,4 +82,12 @@ Include auth-only checks (playlists/queue) with a token:
 
 ```bash
 AMM_ACCESS_TOKEN="<jwt>" .venv/bin/python scripts/server_contract_check.py
+```
+
+## Smoke Tests
+
+Run startup-critical smoke tests (route registration + page render/import checks):
+
+```bash
+.venv/bin/python -m unittest discover -s tests -p 'test_*.py'
 ```

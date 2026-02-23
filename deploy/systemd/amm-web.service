@@ -16,6 +16,8 @@ Environment=PATH=/home/pegasus/AMM_web_prod/.venv/bin:/usr/local/sbin:/usr/local
 Environment=REFLEX_DIR=/home/pegasus/AMM_web_prod/.reflex
 Environment=REFLEX_USE_NPM=1
 Environment=AMM_REQUIRED_NODE_VERSION=20.19.0
+Environment=AMM_WEB_API_URL=http://amm.pegasus-ict.nl
+Environment=AMM_WEB_DEPLOY_URL=http://amm.pegasus-ict.nl
 
 ExecStart=/home/pegasus/AMM_web_prod/scripts/run_single_port.sh
 
