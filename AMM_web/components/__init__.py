@@ -11,8 +11,12 @@ from .entity_row import entity_row
 from .breadcrumbs import breadcrumbs
 from .google_sign_in_button import google_sign_in_button
 from .server_status_banner import server_status_banner
+from .detail_ui import detail_container
+from .entity_card import entity_card
 
 __ALL__ = [
+    "entity_card",
+    "detail_container",
     "detail_shell",
     "navbar",
     "footer",

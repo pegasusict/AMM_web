@@ -31,8 +31,9 @@ def entity_row(
             align_items="center",
             width="100%",
         ),
-        border=CARD_BORDER,
-        border_radius="10px",
-        padding="0.75em",
+        border="1px solid",
+        border_color="detail_border",
+        border_radius="detail",
+        padding="detail",
         width="100%",
     )

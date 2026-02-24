@@ -2,7 +2,9 @@
 
 import reflex as rx
 
-from ..components import breadcrumbs, ro_field
+from AMM_web.components.entity_card import entity_card
+
+from ..components import breadcrumbs, ro_field, detail_container
 
 
 FieldDef = tuple[str, rx.Var, str]
@@ -29,32 +31,34 @@ def detail_content(
     fields: list[FieldDef],
     edit_href: rx.Var | str | None = None,
 ) -> rx.Component:
-    return rx.vstack(
-        breadcrumbs(
-            ("Search", "/search"),
-            (entity_label, ""),
-        ),
-        rx.cond(
-            entity,
-            fields_block(fields),
-            rx.text("Loading...", color="gray"),
-        ),
-        rx.hstack(
-            rx.button(
-                "Back",
-                on_click=rx.redirect("/search"),
-                variant="outline",
+    return entity_card(
+        rx.vstack(
+            breadcrumbs(
+                ("Search", "/search"),
+                (entity_label, ""),
             ),
-            *(
-                [
-                    rx.button(
-                        "Edit",
-                        on_click=rx.redirect(edit_href),
-                    )
-                ]
-                if edit_href is not None
-                else []
+            rx.cond(
+                entity,
+                fields_block(fields),
+                rx.text("Loading...", color="gray"),
             ),
-        ),
-        spacing="4",
+            rx.hstack(
+                rx.button(
+                    "Back",
+                    on_click=rx.redirect("/search"),
+                    variant="outline",
+                ),
+                *(
+                    [
+                        rx.button(
+                            "Edit",
+                            on_click=rx.redirect(edit_href),
+                        )
+                    ]
+                    if edit_href is not None
+                    else []
+                ),
+            ),
+            spacing="4",
+        )
     )

@@ -57,7 +57,21 @@ from AMM_web.routes import (
     LABEL_EDIT_ROUTE,
 )
 
-app = rx.App()
+theme = {
+    "colors": {
+        "detail_border": "#E2E8F0",
+        "detail_bg": "white",
+        "detail_header_bg": "#F8FAFC",
+    },
+    "radii": {
+        "detail": "10px",
+    },
+    "space": {
+        "detail": "0.75em",
+        "detail_section": "1.25em",
+    },
+}
+app = rx.App(theme=theme)
 
 # public pages
 app.add_page(index, HOME_ROUTE, on_load=ServerState.check_server)
